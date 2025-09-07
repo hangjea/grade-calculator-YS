@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원 탈퇴</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+    <h2>회원 탈퇴</h2>
+    <form th:action="@{/deleteAccount}" method="post">
+        <p>정말로 회원 탈퇴를 하시겠습니까?</p>
+        <button type="submit">탈퇴하기</button>
+        <a th:href="@{/mypage}">취소</a>
+    </form>
+</div>
+</body>
+</html>
+>

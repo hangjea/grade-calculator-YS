@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입</title>
+    <link rel="stylesheet" th:href="@{/menu.css}">
+    <link rel="stylesheet" th:href="@{/input.css}">
+</head>
+<body>
+<nav>
+    <ul>
+        <li><a th:href="@{/}">홈</a></li>
+    </ul>
+</nav>
+<div class="registration-container" style="color: black;">
+    <h2>Register New Account</h2>
+    <form th:action="@{/register}" th:object="${student}" method="post">
+        <div th:if="${error}" th:text="${error}" style="color: red;"></div>
+
+        <label for="S_id">학번:</label>
+        <input type="text" id="S_id" th:field="*{sId}" required />
+
+        <label for="S_name">이름:</label>
+        <input type="text" id="S_name" th:field="*{sName}" required />
+
+        <label for="S_password">비밀번호:</label>
+        <input type="password" id="S_password" th:field="*{sPassword}" required />
+
+        <label for="confirm-password">비밀번호 재확인:</label>
+        <input type="password" id="confirm-password" required />
+
+        <label for="S_major1">제1전공:</label>
+        <select id="S_major1" th:field="*{sMajor1}">
+            <option value="국어국문학과">국어국문학과</option>
+            <option value="영어영문학과">영어학과</option>
+            <option value="사회학과">사회학과</option>
+            <option value="경영학과">경영학과</option>
+            <option value="소프트웨어학과">소프트웨어학과</option>
+            <option value="컴퓨터정보통신공학부">컴퓨터정보통신공학부</option>
+            <option value="산업디자인학과">산업디자인학과</option>
+            <option value="디지털헬스케어학과">디지털헬스케어학과</option>
+        </select>
+        <br>
+        <label for="S_major2">제2전공:</label>
+        <select id="S_major2" th:field="*{sMajor2}">
+            <option value="null">없음</option>
+            <option value="국어국문학과">국어국문학과</option>
+            <option value="영어영문학과">영어학과</option>
+            <option value="사회학과">사회학과</option>
+            <option value="경영학과">경영학과</option>
+            <option value="소프트웨어학과">소프트웨어학과</option>
+            <option value="컴퓨터정보통신공학부">컴퓨터정보통신공학부</option>
+            <option value="산업디자인학과">산업디자인학과</option>
+            <option value="디지털헬스케어학과">디지털헬스케어학과</option>
+        </select>
+        <br>
+        <label for="S_majorStatus">전공상태:</label>
+        <select id="S_majorStatus" th:field="*{sMajorStatus}">
+            <option value="0">없음</option>
+            <option value="1">연계전공</option>
+            <option value="2">복수전공</option>
+        </select>
+        <br>
+        <div class="radio-group">
+            <label for="S_EN">외국어인증:</label>
+            <input type="radio" id="S_EN" th:field="*{sEn}" value="true" />수료
+            <input type="radio" id="S_EN" th:field="*{sEn}" value="false" />미수료
+        </div>
+        <div class="radio-group">
+            <label for="S_IF">정보 인증:</label>
+            <input type="radio" id="S_IF" th:field="*{sIf}" value="true" />수료
+            <input type="radio" id="S_IF" th:field="*{sIf}" value="false" />미수료
+        </div>
+        <input type="submit" value="Register" />
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu</title>
+    <link rel="stylesheet" th:href="@{/menu.css}">
+</head>
+<body>
+<div th:fragment="menu">
+    <nav style="background-color: #0044cc;">
+        <ul>
+            <!-- admin -->
+            <li th:if="${session.userID != null && session.userID == '12345'}"><a th:href="@{/}" style="color: white;">홈</a></li>
+            <li th:if="${session.userID != null && session.userID == '12345'}"><a th:href="@{/admin_course}" style="color: white;">과목 관리</a></li>
+            <li th:if="${session.userID != null && session.userID == '12345'}"><a th:href="@{/admin_GdRq}" style="color: white;">졸업 요건 관리</a></li>
+            <li th:if="${session.userID != null && session.userID == '12345'}"><a th:href="@{/admin_upload_GdRq}" style="color: white;">졸업 요건 업로드</a></li>
+            <li th:if="${session.userID != null && session.userID == '12345'}"><a th:href="@{/logout}" style="color: white;">로그아웃</a></li>
+
+            <!-- 로그인X -->
+            <li th:if="${session.userID == null}"><a th:href="@{/login}" style="color: white;">로그인</a></li>
+            <li th:if="${session.userID == null}"><a th:href="@{/register}" style="color: white;">회원가입</a></li>
+
+            <!-- Student -->
+            <li th:if="${session.userID != null && session.userID != '12345'}"><a th:href="@{/}" style="color: white;">홈</a></li>
+            <li th:if="${session.userID != null && session.userID != '12345'}"><a th:href="@{/mypage}" style="color: white;">마이 페이지</a></li>
+            <li th:if="${session.userID != null && session.userID != '12345'}"><a th:href="@{/viewGdRq}" style="color: white;">졸업 요건 조회</a></li>
+            <li th:if="${session.userID != null && session.userID != '12345'}"><a th:href="@{/viewGrade}" style="color: white;">성적 조회</a></li>
+            <li th:if="${session.userID != null && session.userID != '12345'}"><a th:href="@{/viewHistory}" style="color: white;">히스토리 조회</a></li>
+            <li th:if="${session.userID != null && session.userID != '12345'}"><a th:href="@{/logout}" style="color: white;">로그아웃</a></li>
+        </ul>
+    </nav>
+</div>
+</body>
+</html>

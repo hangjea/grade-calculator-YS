@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이 페이지</title>
+    <link rel="stylesheet" th:href="@{/menu.css}">
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .registration-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 5px;
+        }
+        input[type="text"], input[type="email"], input[type="password"] {
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        input[type="submit"] {
+            background-color: #0044cc;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056e8;
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <ul>
+        <li><a th:href="@{/}">홈</a></li>
+        <li><a th:href="@{/mypage}">마이 페이지</a></li>
+        <li><a th:href="@{/viewGrade}">성적 보기</a></li>
+        <li><a th:href="@{/viewHistory}">히스토리 보기</a></li>
+    </ul>
+</nav>
+<div class="registration-container" style="color: black;">
+    <a th:href="@{/mypage}"><h2>마이페이지</h2></a>
+
+    <div class="gray_sec">
+        <div class="container">
+            <div style="font-size:4rem;">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="big_title">내정보</div>
+        </div>
+        <div class="go_result_wrap">
+            <div class="go_result_box">
+                <a th:href="@{/upload}" class="go_result_btn">성적표 업로드</a>
+            </div>
+            <div class="go_result_box">
+                <a th:href="@{/viewGdRq}" class="go_result_btn">졸업요건 검사 하기</a>
+            </div>
+            <div class="go_result_box">
+                <a th:href="@{/viewGdRq2}" class="go_result_btn">졸업요건 검사 결과 보기</a>
+            </div>
+            <div class="go_result_box">
+                <a th:href="@{/viewHistory}" class="go_result_btn">히스토리 보기</a>
+            </div>
+        </div>
+    </div>
+    <div class="white_sec">
+        <div class="my_box_wrap">
+            <form th:action="@{/updateStudentInfo1}" method="post">
+            <div class="my_box">
+                <div class="my_box_title">
+                    <div><i class="fas fa-user"></i>내 정보</div>
+                    <button type="button" id='b1' class="my_box_mod_btn" onclick="editPersonalInfo()">업데이트</button>
+                    <button type="submit" id="savePersonalInfoButton" class="my_box_mod_btn" style="display:none;">저장</button>
+                </div>
+                <hr>
+                <table>
+                    <tr>
+                        <td class="my_box_table_1st_td">이름</td>
+                        <td><span id="sNameText" th:text="${sName}"></span><input type="text" id="sNameInput" name="sName" th:value="${sName}" style="display:none;"></td>
+                    </tr>
+                    <tr>
+                        <td class="my_box_table_1st_td">학번</td>
+                        <td th:text="${studentId}"> </td>
+                    </tr>
+                    <tr>
+                        <td class="my_box_table_1st_td">제1전공</td>
+                        <td><span id="majorText" th:text="${major}"></span><input type="text" id="majorInput" name="major" th:value="${major}" style="display:none;"></td>
+                    </tr>
+                    <tr>
+                        <td class="my_box_table_1st_td">제2전공</td>
+                        <td><span id="major2Text" th:text="${major2}"></span><input type="text" id="major2Input" name="major2" th:value="${major2}" style="display:none;"></td>
+                    </tr>
+                </table>
+            </div>
+            </form>
+            <form th:action="@{/updateStudentInfo2}" method="post">
+            <div class="my_box">
+                <div class="my_box_title">
+                    <div><i class="fas fa-book"></i>전공상태 및 인증</div>
+                    <button type="button" id='b2' class="my_box_mod_btn" onclick="editMajorInfo()">수정하기</button>
+                    <button type="submit" id="saveMajorInfoButton" class="my_box_mod_btn" style="display:none;">저장</button>
+                </div>
+                <hr style="margin-bottom:0.8rem;">
+                <table>
+                    <tr>
+                        <td class="my_box_table_1st_td">전공상태</td>
+                        <td>
+                            <span id="majorStatusText" th:text="${majorStatus == '0' ? '없음' : (majorStatus == '1' ? '연계전공' : (majorStatus == '2' ? '복수전공' : '정보 없음'))}"></span>
+                            <select id="majorStatusInput" name="majorStatus" style="display:none;">
+                                <option value="0" th:selected="${majorStatus == '0'}">없음</option>
+                                <option value="1" th:selected="${majorStatus == '1'}">연계전공</option>
+                                <option value="2" th:selected="${majorStatus == '2'}">복수전공</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="my_box_table_1st_td">외국어 인증</td>
+                        <td>
+                            <span id="englishCertificationText" th:text="${englishCertification ? '수료' : '미수료'}"></span>
+                            <select id="englishCertificationInput" name="englishCertification" style="display:none;">
+                                <option value="true" th:selected="${englishCertification}">수료</option>
+                                <option value="false" th:selected="${!englishCertification}">미수료</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="my_box_table_1st_td">정보 인증</td>
+                        <td>
+                            <span id="sIfText" th:text="${sIf ? '수료' : '미수료'}"></span>
+                            <select id="sIfInput" name="sIf" style="display:none;">
+                                <option value="true" th:selected="${sIf}">수료</option>
+                                <option value="false" th:selected="${!sIf}">미수료</option>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+
+
+                <hr style="margin-bottom:0.8rem; margin-top:0.8rem;">
+                <div class="my_box_title">
+                    <div><i class="fas fa-key"></i>비밀번호 변경</div>
+                    <a th:href="@{/updatePassword}" id='b3' class="my_box_mod_btn">변경하기</a>
+                </div>
+                <hr style="margin-bottom:0.8rem; margin-top:0.8rem;">
+                <div class="my_box_title">
+                    <div><i class="fas fa-exclamation-triangle"></i>회원 탈퇴</div>
+                    <a th:href="@{/deleteAccount}" id='b6' class="my_box_mod_btn">탈퇴하기</a>
+                </div>
+            </div>
+            </form>
+            <div class="my_box_grade">
+                <div style="padding:2.5rem 2.5rem 0 2.5rem">
+                    <div class="my_box_title">
+                        <div></div>
+                        <div style="margin-left:180px">내 기이수과목</div>
+                        <div>
+                            <a th:href="@{/templates/upload.html}" id='b4' class="my_box_mod_btn">업데이트</a>
+                        </div>
+                    </div>
+                    <hr>
+                    <table id="short_table" class="grade_table" style="margin-top:2rem;">
+                        <tr>
+                            <th class="grade_table_th" style="width:10%">년도</th>
+                            <th class="grade_table_th" style="width:10%">학기</th>
+                            <th class="grade_table_th" style="width:10%">학수번호</th>
+                            <th class="grade_table_th" style="width:40%">과목명</th>
+                            <th class="grade_table_th" style="width:10%">이수구분</th>
+                            <th class="grade_table_th" style="width:14%">선택영역</th>
+                            <th class="grade_table_th" style="width:6%; border-right :0px">학점</th>
+                        </tr>
+                        <tr style='color : rgb(170, 170, 170)'>
+                            <td class="grade_table_td">2023</td>
+                            <td class="grade_table_td">1</td>
+                            <td class="grade_table_td">YME-1293</td>
+                            <td class="grade_table_td">교양영어</td>
+                            <td class="grade_table_td">필수</td>
+                            <td class="grade_table_td">7영역</td>
+                            <td class="grade_table_td" style="border-right :0px">3</td>
+                        </tr>
+                    </table>
+                    <button type="submit" id="saveButton" class="my_box_mod_btn" style="display:none;">저장하기</button>
+                </div>
+                <a th:href="@{/viewGrade}" class="show_table">
+                    <i class="fas fa-chevron-down"></i>&nbsp;펼치기
+                </a>
+            </div>
+        </div>
+        <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+    </div>
+</div>
+
+<script>
+    function editPersonalInfo() {
+        document.getElementById('sNameText').style.display = 'none';
+        document.getElementById('sNameInput').style.display = 'inline';
+        document.getElementById('majorText').style.display = 'none';
+        document.getElementById('majorInput').style.display = 'inline';
+        document.getElementById('major2Text').style.display = 'none';
+        document.getElementById('major2Input').style.display = 'inline';
+        document.getElementById('savePersonalInfoButton').style.display = 'inline';
+    }
+
+    function editMajorInfo() {
+        document.getElementById('majorStatusText').style.display = 'none';
+        document.getElementById('majorStatusInput').style.display = 'inline';
+        document.getElementById('englishCertificationText').style.display = 'none';
+        document.getElementById('englishCertificationInput').style.display = 'inline';
+        document.getElementById('sIfText').style.display = 'none';
+        document.getElementById('sIfInput').style.display = 'inline';
+        document.getElementById('saveMajorInfoButton').style.display = 'inline';
+    }
+</script>
+</body>
+</html>

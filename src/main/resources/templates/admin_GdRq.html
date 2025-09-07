@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Graduation Requirements</title>
+    <link rel="stylesheet" href="/css/menu.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #333;
+            color: white;
+            overflow: hidden;
+            text-align: center;
+        }
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li {
+            float: left;
+        }
+        nav ul li a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        nav ul li a:hover {
+            background-color: #111;
+        }
+        section {
+            padding: 20px;
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 10px 20px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+        form {
+            margin-top: 20px;
+        }
+        input[type="text"], input[type="number"], select {
+            padding: 8px;
+            margin: 5px 0;
+            box-sizing: border-box;
+            width: 95%;
+        }
+        input[type="submit"], button {
+            background-color: #0044cc;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover, button:hover {
+            background-color: #0056e8;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const tableSelectForm = document.getElementById("tableSelectForm");
+            const tableContents = document.getElementById("tableContents").querySelector("tbody");
+
+            tableSelectForm.addEventListener("submit", function(event) {
+                event.preventDefault();
+                const tableName = document.getElementById("tableName").value;
+
+                fetch(`/admin_GdRq/loadTable`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `tableName=${encodeURIComponent(tableName)}`,
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        tableContents.innerHTML = '';
+                        data.forEach(row => {
+                            const tr = document.createElement("tr");
+                            tr.innerHTML = `
+                            <td data-name="GR_id">${row.grId}</td>
+                            <td data-name="GR_code">${row.grCode}</td>
+                            <td data-name="GR_need">${row.grNeed}</td>
+                            <td>
+                                <button class="editButton">수정</button>
+                                <button class="deleteButton">삭제</button>
+                            </td>
+                        `;
+                            tableContents.appendChild(tr);
+                        });
+
+                        attachRowEventListeners();
+                    })
+                    .catch(error => console.error('Error loading table:', error));
+            });
+
+            function attachRowEventListeners() {
+                document.querySelectorAll(".editButton").forEach(button => {
+                    button.addEventListener("click", function() {
+                        saveRow(this.parentElement.parentElement);
+                    });
+                });
+
+                document.querySelectorAll(".deleteButton").forEach(button => {
+                    button.addEventListener("click", function() {
+                        deleteRow(this.parentElement.parentElement);
+                    });
+                });
+
+                document.querySelectorAll("#tableContents tr").forEach(row => {
+                    row.addEventListener("dblclick", function() {
+                        editRow(this);
+                    });
+                });
+            }
+
+            function editRow(row) {
+                console.log("Editing row");
+                let cells = row.getElementsByTagName("td");
+                for (let i = 0; i < cells.length - 1; i++) {
+                    let cell = cells[i];
+                    let value = cell.innerHTML;
+                    cell.innerHTML = `<input type='text' name='${cell.getAttribute("data-name")}' value='${value}'>`;
+                }
+                row.querySelector(".editButton").style.display = "inline";
+                row.querySelector(".deleteButton").style.display = "none";
+            }
+
+            function saveRow(row) {
+                console.log("Saving row");
+                let cells = row.getElementsByTagName("td");
+                let data = {};
+                for (let i = 0; i < cells.length - 1; i++) {
+                    let input = cells[i].getElementsByTagName("input")[0];
+                    data[input.name] = input.value;
+                    cells[i].innerHTML = input.value;
+                }
+
+                const tableName = document.getElementById("tableName").value;
+
+                fetch(`/admin_GdRq/updateRow?tableName=${encodeURIComponent(tableName)}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                }).then(response => response.json())
+                    .then(data => {
+                        alert('Row updated successfully');
+                    }).catch(error => {
+                    alert('Error updating row');
+                    console.error('Error:', error);
+                });
+
+                row.querySelector(".editButton").style.display = "none";
+                row.querySelector(".deleteButton").style.display = "inline";
+            }
+
+            function deleteRow(row) {
+                console.log("Deleting row");
+                let cells = row.getElementsByTagName("td");
+                let data = {};
+                for (let i = 0; i < cells.length - 1; i++) {
+                    data[cells[i].getAttribute("data-name")] = cells[i].innerText;
+                }
+
+                const tableName = document.getElementById("tableName").value;
+
+                fetch(`/admin_GdRq/deleteRow?tableName=${encodeURIComponent(tableName)}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                }).then(response => response.json())
+                    .then(data => {
+                        alert('Row deleted successfully');
+                        row.remove();
+                    }).catch(error => {
+                    alert('Error deleting row');
+                    console.error('Error:', error);
+                });
+            }
+        });
+    </script>
+</head>
+<body>
+<header>
+    <h1>졸업 요건 관리</h1>
+</header>
+<nav>
+    <ul>
+        <li><a href="/admin_course">과목 관리</a></li>
+        <li><a href="/admin_GdRq">졸업 요건 관리</a></li>
+        <li><a href="/admin_upload_GdRq">졸업 요건 추가</a></li>
+        <li><a href="/">홈</a></li>
+    </ul>
+</nav>
+
+<section>
+    <h2>테이블 선택</h2>
+    <form id="tableSelectForm">
+        <label for="tableName">Select Table:</label>
+        <select id="tableName" name="tableName">
+            <option value="">-- 선택 --</option>
+            <th:block th:each="table : ${tables}">
+                <option th:value="${table}" th:text="${table}"></option>
+            </th:block>
+        </select>
+        <input type="submit" name="action" value="Load Table">
+    </form>
+</section>
+
+<section>
+    <h2>테이블 내용</h2>
+    <table id="tableContents">
+        <thead>
+        <tr>
+            <th>GR_id</th>
+            <th>GR_code</th>
+            <th>GR_need</th>
+            <th>수정</th>
+            <th>삭제</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Table contents will be populated here -->
+        </tbody>
+    </table>
+</section>
+
+<footer>
+    <p>Powered by University Admin System</p>
+</footer>
+</body>
+</html>

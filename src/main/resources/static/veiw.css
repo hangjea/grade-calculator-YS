@@ -1,0 +1,98 @@
+/* ---------------------------------( viewgdrq  )---------------------------------------- */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+.requirements-container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+h1 {
+    text-align: center;
+    color: #333;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+th {
+    background-color: #f2f2f2;
+}
+footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* ---------------------------------( viewgdrq2  )---------------------------------------- */
+
+.status { margin-top: 20px; padding: 10px; background-color: #f0f0f0; border-radius: 5px; }
+.completed { color: green; }
+.incomplete { color: red; }
+.no-data { color: gray; }
+.box { width: 30%; display: inline-block; margin: 10px 10px 10px 10px; margin-bottom: 20px; padding: 20px; background-color: #f9f9f9; border-radius: 5px; }
+.detail-link a { text-decoration: none; color: #333; padding: 5px 10px; border: 1px solid #333; border-radius: 5px; }
+.detail-link a:hover { background-color: #333; color: #fff; }
+.chart { margin-top: 10px; text-align: center; display: inline-block; }
+.percentage { margin-top: 10px; text-align: center; }
+.info { font-size: 12px; text-align: right; }
+/* 반응형 디자인 */
+@media only screen and (max-width: 600px) {
+    .chart { width: 80px; height: 80px; } /* 그래프 크기를 조정 */
+}
+.detail-button {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.detail-button:hover {
+    background-color: #0056b3;
+}
+
+/* ---------------------------------( viewgrade  )---------------------------------------- */
+
+
+.grades-container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.grade-highlight {
+    font-weight: bold;
+    color: #007BFF;
+}
+
+/* ---------------------------------( vidw histroy  )---------------------------------------- */
+
+.history-container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}

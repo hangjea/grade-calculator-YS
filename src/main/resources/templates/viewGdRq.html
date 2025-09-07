@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graduation Requirements</title>
+    <link rel="stylesheet" th:href="@{/menu.css}">
+    <link rel="stylesheet" th:href="@{/input.css}">
+</head>
+<body>
+<nav th:replace="menu :: menu"></nav>
+<div class="container">
+    <h2>Graduation Requirements</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Requirement</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="requirement : ${graduationRequirements}">
+            <td th:text="${requirement.requirement}">Requirement</td>
+            <td th:text="${requirement.status}">Status</td>
+        </tr>
+        </tbody>
+    </table>
+    <form th:action="@{/calculateGdRq}" method="post">
+        <input type="submit" value="Calculate Graduation Requirements">
+    </form>
+</div>
+</body>
+</html>

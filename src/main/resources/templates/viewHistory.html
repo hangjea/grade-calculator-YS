@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>히스토리 보기</title>
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="view.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<nav>
+    <ul>
+        <li><a href="/index">홈</a></li>
+        <li><a href="/mypage">마이 페이지</a></li>
+        <li><a href="/viewGrade">성적 보기</a></li>
+        <li><a href="/viewHistory">히스토리 보기</a></li>
+    </ul>
+</nav>
+<div class="history-container">
+    <h1>히스토리 보기</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>업데이트 날짜</th>
+            <th>졸업 요건 ID</th>
+            <th>졸업 요건 상세보기</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="history : ${histories}">
+            <td th:text="${history['H_date']}"></td>
+            <td th:text="${history['G_id']}"></td>
+            <td><button class="view-details" th:data-gid="${history['G_id']}">상세 보기</button></td>
+        </tr>
+        </tbody>
+    </table>
+    <div id="details-container"></div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $(".view-details").click(function() {
+            var gId = $(this).data("gid");
+            $.ajax({
+                url: "/getGraduationDetails",
+                method: "GET",
+                data: { G_id: gId },
+                success: function(response) {
+                    $("#details-container").html(response);
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error: " + error);
+                    console.error(xhr.responseText);
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
